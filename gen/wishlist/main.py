@@ -1,6 +1,6 @@
 products = []
 
-with open("list.txt", "r", encoding="UTF-8") as f:
+with open("gen/wishlist/list.txt", "r", encoding="UTF-8") as f:
     lines = list(map(lambda l: l.strip(), filter(lambda l: l.strip() != "", f.readlines())))
 
     for i, v in enumerate(lines):
@@ -20,16 +20,16 @@ with open("list.txt", "r", encoding="UTF-8") as f:
 
         products.append(product)
 
-with open("index.html", "r+", encoding="UTF-8") as f:
+with open("wishlist/index.html", "r+", encoding="UTF-8") as f:
     content = f.read()
     list_start = content.find("<ul>")
 
     new_content = content[:list_start + 4:]
     for p in products:
-        new_content += f"\n\t\t<li><a href=\"{p["link"]}\">{p["name"]}</a></li>"
+        new_content += f"\n\t\t\t<li><a href=\"{p["link"]}\">{p["name"]}</a></li>"
 
     list_end = content.find("</ul>")
-    new_content += "\n\t" + content[list_end::]
+    new_content += "\n\t\t" + content[list_end::]
 
     f.seek(0)
     f.write(new_content)

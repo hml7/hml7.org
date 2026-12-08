@@ -1,16 +1,111 @@
+:root {
+    --ink: #403a36;
+    --yellow: #e2bf6a;
+    --blue: #23395b;
+    --red: #a81a2e;
+    --background-color: #f7f3ec;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
+    width: min(100% - 32px, 640px);
     margin: 40px auto;
-    max-width: 650px;
+    color: var(--ink);
     line-height: 1.6;
-    font-size: 18px;
-    color: #454545;
-    padding: 0 10px;
+    font-family: "MartianMono", monospace;
+    background-color: var(--background-color);
 }
 
 h1, h2, h3 {
     line-height: 1.2;
 }
 
-@media (prefers-color-scheme: dark) {
-    body { background: #1a1a1a; color: #d0d0d0; }
+h2, h3 {
+    margin: 0;
+    padding: 0;
+}
+
+h1::before, h2::before, h3::before {
+    content: "#";
+    margin-right: .6em;
+    color: var(--yellow);
+    text-decoration: underline;
+}
+
+a {
+    color: var(--yellow);
+    font-style: italic;
+    padding-right: .9em;
+}
+
+a:after {
+    content: "↗";
+    margin-left: .1em;
+    font-size: .9em;
+    position: absolute;
+    translate: 0 -.4em;
+}
+
+section, footer {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px solid var(--yellow);
+}
+
+section:has(.card) {
+    padding-bottom: 8px;
+}
+
+header section {
+    margin: 0;
+    padding 0;
+    border: none;
+}
+
+footer {
+    display: flex;
+    flex-direction: column;
+}
+
+ul {
+    list-style-type: square;
+    list-style-position: inside;
+}
+
+li::marker {
+    color: var(--yellow);
+}
+
+#footer-main {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: center;
+}
+
+.card {
+    width: 100%;
+    background-color: #fff;
+    border: 2px solid var(--ink);
+    display: flex;
+    flex-direction: column;
+    padding: clamp(16px, 4vw, 24px);
+    gap: clamp(16px, 4vw, 24px);
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+    box-shadow: 8px 8px 0px 1px var(--ink);
+    -webkit-box-shadow: 8px 8px 0px 0px var(--ink);
+    -moz-box-shadow: 8px 8px 0px 0px var(--ink);
+}
+
+.card-header *, .card-content * {
+    padding: 0;
+    margin: 0;
+}
+
+.card-content {
+    text-wrap: pretty;
 }
