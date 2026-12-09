@@ -68,6 +68,7 @@ header section {
 footer {
     display: flex;
     flex-direction: column;
+    text-align: center;
 }
 
 ul {
@@ -108,4 +109,26 @@ li::marker {
 
 .card-content {
     text-wrap: pretty;
+}
+
+#photo-gallery {
+    columns: 2 240px;
+    column-gap: 16px;
+}
+
+.photo {
+    display: inline-block;
+    width: 100%;
+    margin: 0 0 16px;
+    break-inside: avoid;
+    overflow: hidden;
+    background: #fff;
+    border: 2px solid var(--ink);
+    padding: 8px;
+}
+
+.photo img {
+    display: block;
+    width: 100%;
+    height: auto;
 }
